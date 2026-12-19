@@ -71,6 +71,17 @@ netsh advfirewall firewall delete rule name="PadBridge 8765" >nul 2>&1
 netsh advfirewall firewall add rule name="PadBridge 8765" dir=in action=allow protocol=TCP localport=8765 profile=any >>"%LOG%" 2>&1
 
 rem ---- auto start: at boot as SYSTEM (no window), restart on failure ----
+rem --- LTSC has no Xbox Game Bar: silence the 'ms-gamebar' popup the virtual Xbox pad triggers ---
+reg add "HKCR\ms-gamebar" /ve /d "URL:ms-gamebar" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebar" /v "URL Protocol" /d "" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebar" /v NoOpenWith /d "" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebar\shell\open\command" /ve /d "\"%SystemRoot%\System32\systray.exe\"" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebarservices" /ve /d "URL:ms-gamebarservices" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebarservices" /v "URL Protocol" /d "" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebarservices" /v NoOpenWith /d "" /f >>"%LOG%" 2>&1
+reg add "HKCR\ms-gamebarservices\shell\open\command" /ve /d "\"%SystemRoot%\System32\systray.exe\"" /f >>"%LOG%" 2>&1
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f >>"%LOG%" 2>&1
+
 schtasks /delete /tn "PadBridge Receiver" /f >nul 2>&1
 schtasks /create /tn "PadBridge Receiver" /tr "\"%PYW%\" \"%DEST%\receiver.py\"" /sc onstart /ru SYSTEM /rl highest /f >>"%LOG%" 2>&1
 rem Also at every logon, in case the boot-time start raced the driver (receiver exits if one is already running).

@@ -1,6 +1,9 @@
 {
-  "name": "Windows 11 (plain)",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "name": "Windows 11 LTSC (plain)",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false }
+  },
   "hostRequirements": { "cpus": 4 },
   "forwardPorts": [8006],
   "portsAttributes": {

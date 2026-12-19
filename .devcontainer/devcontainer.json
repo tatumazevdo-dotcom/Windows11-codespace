@@ -1,0 +1,13 @@
+{
+  "name": "Windows 11 (plain)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "forwardPorts": [8006],
+  "portsAttributes": {
+    "8006": { "label": "Windows 11 screen", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "sudo chmod 666 /dev/kvm 2>/dev/null; docker compose -f ${containerWorkspaceFolder}/docker-compose.yml up -d"
+}

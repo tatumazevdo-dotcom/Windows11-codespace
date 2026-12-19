@@ -5,9 +5,10 @@
     "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false }
   },
   "hostRequirements": { "cpus": 4 },
-  "forwardPorts": [8006],
+  "forwardPorts": [8080, 8006],
   "portsAttributes": {
-    "8006": { "label": "Windows 11 screen", "onAutoForward": "openBrowser" }
+    "8080": { "label": "Windows + Controller", "onAutoForward": "openBrowser" },
+    "8006": { "label": "Windows 11 screen", "onAutoForward": "silent" }
   },
-  "postStartCommand": "sudo chmod 666 /dev/kvm 2>/dev/null; cd /workspaces/Windows11-codespace && docker compose up -d || true"
+  "postStartCommand": "sudo chmod 666 /dev/kvm 2>/dev/null; cd /workspaces/Windows11-codespace && docker compose up -d --build || true"
 }

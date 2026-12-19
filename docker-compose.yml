@@ -7,6 +7,11 @@ services:
       RAM_SIZE: "8G"
       CPU_CORES: "4"
       DISK_SIZE: "40G"
+      # Save install.bat output to C:\OEM\install.log (troubleshooting).
+      LOG: "Y"
+      # Only used if dockurr falls back to user-mode networking; in the default
+      # NAT mode every port except the viewer's is forwarded to Windows already.
+      USER_PORTS: "8765"
     devices:
       - /dev/kvm
       - /dev/net/tun
@@ -18,5 +23,23 @@ services:
       - 3389:3389/udp
     volumes:
       - /tmp/windows:/storage
+      # Copied to C:\OEM; install.bat runs at the end of the Windows install
+      # (Python + ViGEmBus + vgamepad + controller receiver).
+      - ./oem:/oem
     restart: always
     stop_grace_period: 2m
+
+  # Phone controller bridge: serves the Windows screen on :8080 with the
+  # controller script injected, and relays the pad to Windows on TCP 8765.
+  padbridge:
+    build: ./padbridge
+    container_name: padbridge
+    environment:
+      UPSTREAM: "http://windows:8006"
+      VM_HOST: "windows"
+      VM_PORT: "8765"
+    ports:
+      - 8080:8080
+    depends_on:
+      - windows
+    restart: always
